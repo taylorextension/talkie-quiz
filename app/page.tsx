@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import Logo from './assets/logo.svg'
 import ProgressBar from './components/ProgressBar'
+import { hotjar } from 'react-hotjar'
 
 interface QuestionOption {
   text: string
@@ -499,6 +500,10 @@ export default function Component() {
   const [selectedPlan, setSelectedPlan] = useState<string>('monthly')
   const videoRef = useRef<HTMLIFrameElement>(null)
   const [currentStep, setCurrentStep] = useState(1)
+
+  useEffect(() => {
+    hotjar.initialize({ id: 5280845, sv: 6 })
+  }, [])
 
   useEffect(() => {
     const storedName = localStorage.getItem('userName')
