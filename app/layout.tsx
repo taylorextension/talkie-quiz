@@ -1,13 +1,16 @@
 import './globals.css'
 import { geist, geistMono } from './fonts'
-import Hotjar from '@hotjar/browser';
+import { hotjar } from 'react-hotjar'
+import { useEffect } from 'react'
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  Hotjar.init(5280845, 6)
+  useEffect(() => {
+    hotjar.initialize({ id: 5280845, sv: 6 })
+  }, [])
 
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
