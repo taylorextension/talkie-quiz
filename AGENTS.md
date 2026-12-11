@@ -7,8 +7,8 @@
 - Write messages and reports to Junio in plain Brazilian Portuguese.
 - Follow Junio's current authorization and global operating instructions.
 - GitHub is the persistent source record. Each component keeps a separate repository.
-- Task base and PR target: `origin/main` and `main`. This is a verified Git baseline, not proof of production parity.
-- Production reconciliation is incomplete. Do not deploy from main until its content is matched to the live component and Junio approves the release.
+- Task base and PR target: `origin/main` and `main`. Use the component publication record below; historical repositories are not the mobile source.
+- Read docs/PRODUCTION.md for verified publication evidence and limits. Main is the reconciled source for the identified component. A new release still requires Junio's authorization.
 
 ## Task procedure
 
@@ -32,7 +32,7 @@
 - Product changes require a reviewed scripts/verify-product.sh with relevant offline checks. Never disable a failing check.
 - Tests must not use production users, live messaging, microphones or paid providers.
 - Release, data changes, messages, purchases and permission changes require applicable authorization.
-- Merge production-affecting changes only when the authorized release will proceed.
+- Merge new production behavior only when the authorized release will proceed. The 2026-12-11 reconciliation records already-published code without a new release.
 - Before a release, verify the exact target, clean main revision, passed checks and rollback.
 - After a release, read the provider state, verify behavior, tag the commit and record evidence.
 - Keep Implemented, Tested, Released, Verified in production, Resolved and Blocked distinct.

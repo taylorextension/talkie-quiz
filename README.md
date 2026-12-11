@@ -1,3 +1,5 @@
+> Fonte atual e processo: [produção](docs/PRODUCTION.md), [checkpoint](docs/CHECKPOINT.md), [procedimento](docs/WORKFLOW.md).
+
 # Quiz Talkie
 
 Um quiz interativo para avaliar necessidades de comunicação e oferecer soluções personalizadas de tradução.

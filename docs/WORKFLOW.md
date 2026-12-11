@@ -4,17 +4,13 @@
 
 Quiz público associado ao Talkie. Não publicar informações internas neste repositório.
 
-## Configuração e transição
+## Configuração vigente
 
-- Base de organização verificada: `7cb9d89c3f49d96e2325775593b43312d1f97fe6` em `origin/main`.
-- Destino dos PRs: `main`.
-- Fonte desejada para futuras publicações: `main` limpa, após reconciliação e aprovação.
-- Correspondência com produção: **não comprovada nesta tarefa**.
-- Checkpoint deste repositório: [CHECKPOINT.md](CHECKPOINT.md).
-- Mapa geral privado: [talkie-ops](https://github.com/taylorextension/talkie-ops).
-
-Não publique a main atual supondo que ela representa a versão distribuída.
-A importação ou organização no GitHub não autoriza ligar deploy automático.
+- Base das tarefas, destino dos PRs e fonte de futuras publicações: `main`.
+- [Fonte publicada e limites](PRODUCTION.md).
+- [Checkpoint](CHECKPOINT.md).
+- Publicação somente com autorização, a partir de main limpa e com checks aprovados.
+- Experimentos e alterações não publicadas permanecem fora da main.
 
 ## Verificação
 
@@ -28,7 +24,7 @@ Para mudanças apenas operacionais, execute também `node scripts/verify-reposit
 
 Quando existe `scripts/verify-product.sh`, o CI executa esse arquivo.
 Caso contrário, o CI rejeita mudanças fora da documentação e dos arquivos de organização.
-Antes do primeiro PR funcional, implemente verificações reais para o componente: testes isolados, tipos e build aplicáveis.
+Mantenha as verificações funcionais compatíveis com o componente; repositórios sem script funcional exigem sua implementação antes de mudar o produto.
 Não apresente o check de organização como teste do aplicativo.
 
 ## PR e integração
