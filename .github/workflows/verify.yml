@@ -1,0 +1,58 @@
+name: Repository verification
+on:
+  pull_request:
+  push:
+    branches: [main, 'chore/**', 'feat/**', 'fix/**', 'docs/**', 'test/**', 'ops/**', 'refactor/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      PR_BASE: ${{ github.event.pull_request.base.sha }}
+      PUSH_BASE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.3'
+      - name: Select comparison base
+        shell: bash
+        run: |
+          base="${PR_BASE:-${PUSH_BASE:-}}"
+          if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+            base="$(git rev-list --max-parents=0 HEAD | tail -1)"
+          fi
+          [[ "$base" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "$base^{commit}"
+          echo "VERIFY_BASE=$base" >> "$GITHUB_ENV"
+      - name: Check repository rules
+        run: node scripts/verify-repository.mjs
+      - name: Install pinned secret scanner
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3             https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz             --output /tmp/gitleaks.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz' | sha256sum --check
+          tar -xzf /tmp/gitleaks.tar.gz -C "$RUNNER_TEMP" gitleaks
+      - name: Scan every commit introduced by this change
+        shell: bash
+        run: '"$RUNNER_TEMP/gitleaks" git . --redact --no-banner --log-opts="$VERIFY_BASE..HEAD"'
+      - name: Run product checks when required
+        shell: bash
+        run: |
+          if [[ -f scripts/verify-product.sh ]]; then
+            bash scripts/verify-product.sh
+          else
+            node scripts/verify-repository.mjs --require-governance-only
+          fi

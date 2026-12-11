@@ -78,3 +78,7 @@ yarn dev
 ## 📄 Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## Desenvolvimento e revisão
+
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md), [o procedimento](docs/WORKFLOW.md) e [o checkpoint](docs/CHECKPOINT.md) antes de alterar ou publicar este componente.
