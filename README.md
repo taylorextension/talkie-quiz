@@ -1,3 +1,5 @@
+> Fonte atual e processo: [produção](docs/PRODUCTION.md), [checkpoint](docs/CHECKPOINT.md), [procedimento](docs/WORKFLOW.md).
+
 # Quiz Talkie
 
 Um quiz interativo para avaliar necessidades de comunicação e oferecer soluções personalizadas de tradução.
@@ -78,3 +80,7 @@ yarn dev
 ## 📄 Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## Desenvolvimento e revisão
+
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md), [o procedimento](docs/WORKFLOW.md) e [o checkpoint](docs/CHECKPOINT.md) antes de alterar ou publicar este componente.

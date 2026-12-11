@@ -1,0 +1,27 @@
+name: Tarefa
+description: Registrar trabalho com escopo e aceite verificáveis
+title: "[Tarefa] "
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Resultado esperado
+      description: Descreva o problema e o resultado observável. Não inclua dados de clientes ou credenciais.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Componentes e limites
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Critérios de aceite e verificações
+    validations:
+      required: true
+  - type: textarea
+    id: release
+    attributes:
+      label: Produção, autorização e reversão
